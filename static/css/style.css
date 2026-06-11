@@ -1,0 +1,217 @@
+/* ── Variáveis de cor ─────────────────────────────────────────────────────── */
+/*
+  :root define variáveis CSS globais reutilizáveis em todo o arquivo.
+  Centralizei as cores aqui para facilitar mudanças futuras:
+  basta alterar o valor aqui e todas as ocorrências atualizam automaticamente.
+*/
+:root {
+    --cor-primaria:       #C0392B;        /* Vermelho restaurante */
+    --cor-primaria-rgb:   192, 57, 43;
+    --cor-secundaria:     #E67E22;        /* Laranja/dourado */
+    --cor-secundaria-rgb: 230, 126, 34;
+    --bs-primary:         #C0392B;
+    --bs-secondary:       #E67E22;
+    --bs-link-color:      #C0392B;
+    --bs-link-hover-color: #a93226;
+}
+
+/* ── Botões ───────────────────────────────────────────────────────────────── */
+/*
+  Sobrescrevo as variáveis internas do Bootstrap para usar as cores do projeto
+  em vez do azul padrão do Bootstrap.
+*/
+.btn-primary {
+    --bs-btn-bg:              #C0392B;
+    --bs-btn-border-color:    #C0392B;
+    --bs-btn-hover-bg:        #a93226;
+    --bs-btn-hover-border-color: #a93226;
+    --bs-btn-active-bg:       #922b21;
+    --bs-btn-color:           #fff;
+    --bs-btn-hover-color:     #fff;
+    --bs-btn-disabled-bg:     #C0392B;
+    --bs-btn-disabled-border-color: #C0392B;
+}
+
+.btn-outline-primary {
+    --bs-btn-color:           #C0392B;
+    --bs-btn-border-color:    #C0392B;
+    --bs-btn-hover-bg:        #C0392B;
+    --bs-btn-hover-border-color: #C0392B;
+    --bs-btn-hover-color:     #fff;
+    --bs-btn-active-bg:       #a93226;
+}
+
+.btn-secondary {
+    --bs-btn-bg:              #E67E22;
+    --bs-btn-border-color:    #E67E22;
+    --bs-btn-hover-bg:        #ca6f1e;
+    --bs-btn-hover-border-color: #ca6f1e;
+    --bs-btn-active-bg:       #b9770e;
+    --bs-btn-color:           #fff;
+    --bs-btn-hover-color:     #fff;
+    --bs-btn-disabled-bg:     #E67E22;
+    --bs-btn-disabled-border-color: #E67E22;
+}
+
+/* ── Cores utilitárias ────────────────────────────────────────────────────── */
+.text-primary   { color: #C0392B !important; }
+.text-secondary { color: #E67E22 !important; }
+.bg-primary     { background-color: #C0392B !important; }
+.bg-secondary   { background-color: #E67E22 !important; }
+.border-primary { border-color: #C0392B !important; }
+
+/* Versão clara do vermelho para fundos de ícones nos cards. */
+.bg-primary-subtle { background-color: rgba(192, 57, 43, 0.10) !important; }
+
+/* ── Navbar pública ───────────────────────────────────────────────────────── */
+.navbar-brand        { color: #C0392B !important; font-weight: 700; }
+.nav-link.active     { color: #f5b7b1 !important; font-weight: 600; }
+
+/* ── Hero (banner principal da página inicial) ──────────────────────────── */
+/*
+  Gradiente diagonal do vermelho ao laranja, dando a identidade visual
+  do restaurante para a seção principal da página pública.
+*/
+.hero-section {
+    background: linear-gradient(135deg, #922b21 0%, #C0392B 50%, #E67E22 100%);
+    color: white;
+    padding: 6rem 0;
+}
+
+/* ── Ícone de feature (cards de funcionalidades) ─────────────────────────── */
+.feature-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #C0392B, #E67E22);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+}
+
+/* ── Avatares ─────────────────────────────────────────────────────────────── */
+/* Avatar pequeno na navbar do dashboard para mostrar as iniciais do usuário. */
+.avatar-circle {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, #C0392B, #E67E22);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* ── Sidebar ──────────────────────────────────────────────────────────────── */
+/*
+  A sidebar fica fixa na esquerda (position: fixed) com largura de 250px.
+  z-index: 100 garante que ela fique na frente de outros elementos.
+*/
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #1a0505;       /* Vermelho escuro quase preto */
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Logo do sistema no topo da sidebar. */
+.sidebar-brand {
+    padding: 1.25rem 1rem;
+    color: white;
+    font-weight: 700;
+    font-size: 1.05rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    text-decoration: none;
+    display: block;
+}
+
+/* Títulos de seção dentro da sidebar (ex: "Cadastros", "Operações"). */
+.sidebar .nav-section-title {
+    color: rgba(255,255,255,0.35);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 1rem 1rem 0.25rem;
+    list-style: none;
+}
+
+/* Links de navegação da sidebar. */
+.sidebar .nav-link {
+    color: rgba(255,255,255,0.7);
+    padding: 0.45rem 1rem;
+    transition: background 0.15s, color 0.15s;
+    font-size: 0.9rem;
+    border-radius: 0;
+}
+
+.sidebar .nav-link:hover {
+    color: #fff;
+    background: rgba(192, 57, 43, 0.3);
+}
+
+/* A classe 'active' destaca o link da página atual. */
+.sidebar .nav-link.active {
+    color: #fff;
+    background: rgba(192, 57, 43, 0.55);
+}
+
+/* Links de submenu com recuo para indicar hierarquia. */
+.sub-nav-link {
+    padding-left: 2.25rem !important;
+}
+
+/* Rodapé da sidebar com o botão de sair. */
+.sidebar-footer {
+    padding: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-top: auto;
+}
+
+/* ── Conteúdo principal ───────────────────────────────────────────────────── */
+/*
+  margin-left: 250px empurra o conteúdo para a direita,
+  deixando exatamente o espaço da sidebar fixa.
+*/
+.main-content {
+    margin-left: 250px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar superior dentro do dashboard. */
+.top-navbar {
+    background: white;
+    border-bottom: 1px solid #e9ecef;
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+}
+
+/* ── Cards de estatísticas da home ─────────────────────────────────────────── */
+/* Borda colorida na esquerda dos cards para destaque visual. */
+.stat-card           { border-left: 4px solid #C0392B; }
+.stat-card.secondary { border-left-color: #E67E22; }
+
+/* ── Card headers coloridos ───────────────────────────────────────────────── */
+.card-header.bg-primary   { background-color: #C0392B !important; }
+.card-header.bg-secondary { background-color: #E67E22 !important; }
+
+/* ── Badge de status dos pedidos ─────────────────────────────────────────── */
+.badge-aberto    { background-color: #3498db; }
+.badge-preparo   { background-color: #E67E22; }
+.badge-pronto    { background-color: #27ae60; }
+.badge-entregue  { background-color: #95a5a6; }
+.badge-cancelado { background-color: #e74c3c; }

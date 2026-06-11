@@ -1,0 +1,116 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Usuários — RestauranteGestor{% endblock %}
+{% block page_title %}Usuários{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h5 class="fw-bold mb-0">Lista de Usuários</h5>
+        <small class="text-muted">Funcionários cadastrados no sistema</small>
+    </div>
+    <a href="{{ url_for('usuarios_cadastrar') }}" class="btn btn-primary" id="btn-novo-usuario">
+        <i class="bi bi-plus-circle me-1"></i>Novo Usuário
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Nome</th>
+                        <th>E-mail</th>
+                        <th>Celular</th>
+                        <th>Função</th>
+                        <th>Status</th>
+                        <th class="text-center">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if dados %}
+                        {% for d in dados %}
+                        <tr>
+                            <td class="text-muted small">{{ d.id_usuario }}</td>
+                            <td class="fw-medium">{{ d.nome }}</td>
+                            <td>{{ d.email }}</td>
+                            <td>{{ d.celular }}</td>
+                            <td><span class="badge bg-primary">{{ d.funcao }}</span></td>
+                            <td>
+                                <span class="badge {% if d.status == 'Ativo' %}bg-success{% else %}bg-secondary{% endif %}">
+                                    {{ d.status }}
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <div class="d-flex gap-1 justify-content-center">
+                                    <a href="{{ url_for('usuarios_visualizar', id=d.id_usuario) }}"
+                                       class="btn btn-sm btn-outline-secondary" title="Visualizar">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="{{ url_for('usuarios_alterar', id=d.id_usuario) }}"
+                                       class="btn btn-sm btn-outline-primary" title="Alterar">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-danger" title="Excluir"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalExcluir"
+                                            data-id="{{ d.id_usuario }}"
+                                            data-nome="{{ d.nome }}">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">
+                                Nenhum usuário cadastrado ainda.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{# Modal de confirmação de exclusão #}
+<div class="modal fade" id="modalExcluir" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold text-danger">
+                    <i class="bi bi-exclamation-triangle me-2"></i>Confirmar Exclusão
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                Tem certeza que deseja excluir o usuário <strong id="nomeUsuario"></strong>?
+                <br><small class="text-danger">Esta ação não pode ser desfeita.</small>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <form id="formExcluir" method="POST">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>Excluir
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('modalExcluir').addEventListener('show.bs.modal', function (event) {
+    const btn  = event.relatedTarget;
+    const id   = btn.getAttribute('data-id');
+    const nome = btn.getAttribute('data-nome');
+    document.getElementById('nomeUsuario').textContent = nome;
+    document.getElementById('formExcluir').action = `/usuarios/excluir/${id}`;
+});
+</script>
+
+{% endblock %}

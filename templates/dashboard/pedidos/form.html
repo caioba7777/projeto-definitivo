@@ -1,0 +1,83 @@
+{% extends "base_dashboard.html" %}
+{% block title %}{{ titulo }} — RestauranteGestor{% endblock %}
+{% block page_title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h5 class="fw-bold mb-0">{{ titulo }}</h5>
+        <small class="text-muted">Pedidos / {{ titulo }}</small>
+    </div>
+    <a href="{{ url_for('pedidos_listar') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Voltar
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-primary text-white fw-semibold">
+        <i class="bi bi-receipt me-2"></i>{{ titulo }}
+    </div>
+    <div class="card-body p-4">
+
+        {% if modo == 'alterar' %}
+        <form action="{{ url_for('pedidos_alterar', id=item.id_pedido) }}" method="POST">
+        {% else %}
+        <form action="{{ url_for('pedidos_cadastrar') }}" method="POST">
+        {% endif %}
+
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">Nº da Mesa <span class="text-danger">*</span></label>
+                    <input type="number" name="mesa" class="form-control"
+                           value="{{ item.mesa if item else '' }}"
+                           placeholder="Ex: 5" min="1" required>
+                </div>
+
+                <div class="col-md-5">
+                    <label class="form-label fw-semibold">Nome do Cliente</label>
+                    <input type="text" name="cliente" class="form-control"
+                           value="{{ item.cliente if item else '' }}"
+                           placeholder="Nome do cliente (opcional)">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Total (R$)</label>
+                    <input type="number" name="total" class="form-control"
+                           value="{{ item.total if item else '0.00' }}"
+                           placeholder="0.00" step="0.01" min="0">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Status</label>
+                    {# Os status refletem o fluxo do pedido na cozinha e na entrega. #}
+                    <select name="status" class="form-select">
+                        {% set status_opcoes = ['Aberto', 'Em Preparo', 'Pronto', 'Entregue', 'Cancelado'] %}
+                        {% for s in status_opcoes %}
+                        <option value="{{ s }}"
+                            {% if item and item.status == s %}selected{% elif not item and s == 'Aberto' %}selected{% endif %}>
+                            {{ s }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Observações</label>
+                    <textarea name="observacoes" class="form-control" rows="3"
+                              placeholder="Observações do pedido (sem glúten, sem cebola, etc.)...">{{ item.observacoes if item else '' }}</textarea>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 mt-4 justify-content-end">
+                <a href="{{ url_for('pedidos_listar') }}" class="btn btn-outline-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-primary" id="btn-salvar-pedido">
+                    <i class="bi bi-check-circle me-1"></i>Salvar
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

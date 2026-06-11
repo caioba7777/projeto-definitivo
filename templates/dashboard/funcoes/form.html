@@ -1,0 +1,125 @@
+{% extends "base_dashboard.html" %}
+
+{% block title %}{{ titulo }} — RestauranteGestor{% endblock %}
+{% block page_title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h5 class="fw-bold mb-0">{{ titulo }}</h5>
+        <small class="text-muted">Funções / {{ titulo }}</small>
+    </div>
+    <a href="{{ url_for('funcoes_listar') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Voltar
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-primary text-white fw-semibold">
+        <i class="bi bi-shield-lock me-2"></i>{{ titulo }}
+    </div>
+    <div class="card-body p-4">
+
+        {#
+            Se modo == 'alterar', o formulário envia para a rota de alteração com o id.
+            Se modo == 'cadastrar', envia para a rota de cadastro.
+            url_for gera a URL correta baseada no nome da função Python.
+        #}
+        {% if modo == 'alterar' %}
+        <form action="{{ url_for('funcoes_alterar', id=item.id_funcao) }}" method="POST">
+        {% else %}
+        <form action="{{ url_for('funcoes_cadastrar') }}" method="POST">
+        {% endif %}
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">
+                        Nome <span class="text-danger">*</span>
+                    </label>
+                    {#
+                        Se estou alterando (item não é None), pré-preencho o campo
+                        com o valor atual usando value="{{ item.nome }}".
+                    #}
+                    <input type="text" name="nome" class="form-control"
+                           value="{{ item.nome if item else '' }}"
+                           placeholder="Ex: Administrador" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Status</label>
+                    <select name="status" class="form-select">
+                        {# selected marca a opção atual quando estou editando. #}
+                        <option value="Ativo"   {% if not item or item.status == 'Ativo'   %}selected{% endif %}>Ativo</option>
+                        <option value="Inativo" {% if item and item.status == 'Inativo' %}selected{% endif %}>Inativo</option>
+                    </select>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Descrição</label>
+                    <textarea name="descricao" class="form-control" rows="2"
+                              placeholder="Descreva as responsabilidades desta função...">{{ item.descricao if item else '' }}</textarea>
+                </div>
+
+                {# ── Permissões ── #}
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Permissões</label>
+                    <div class="row g-2">
+                        <div class="col-md-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox"
+                                       name="gerenciar_funcoes" id="ch_funcoes"
+                                       {% if item and item.gerenciar_funcoes %}checked{% endif %}>
+                                <label class="form-check-label" for="ch_funcoes">
+                                    Gerenciar Funções
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox"
+                                       name="gerenciar_usuarios" id="ch_usuarios"
+                                       {% if item and item.gerenciar_usuarios %}checked{% endif %}>
+                                <label class="form-check-label" for="ch_usuarios">
+                                    Gerenciar Usuários
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox"
+                                       name="gerenciar_cardapio" id="ch_cardapio"
+                                       {% if item and item.gerenciar_cardapio %}checked{% endif %}>
+                                <label class="form-check-label" for="ch_cardapio">
+                                    Gerenciar Cardápio
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox"
+                                       name="gerenciar_pedidos" id="ch_pedidos"
+                                       {% if item and item.gerenciar_pedidos %}checked{% endif %}>
+                                <label class="form-check-label" for="ch_pedidos">
+                                    Gerenciar Pedidos
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="d-flex gap-2 mt-4 justify-content-end">
+                <a href="{{ url_for('funcoes_listar') }}" class="btn btn-outline-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-primary" id="btn-salvar-funcao">
+                    <i class="bi bi-check-circle me-1"></i>Salvar
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

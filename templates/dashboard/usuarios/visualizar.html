@@ -1,0 +1,79 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Visualizar Usuário — RestauranteGestor{% endblock %}
+{% block page_title %}Visualizar Usuário{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h5 class="fw-bold mb-0">{{ item.nome }}</h5>
+        <small class="text-muted">Usuários / Visualizar</small>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('usuarios_alterar', id=item.id_usuario) }}" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-pencil me-1"></i>Editar
+        </a>
+        <a href="{{ url_for('usuarios_listar') }}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i>Voltar
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-primary text-white fw-semibold">
+                <i class="bi bi-person-fill me-2"></i>Dados Pessoais
+            </div>
+            <div class="card-body p-4">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="text-muted small fw-semibold text-uppercase mb-1">Nome</div>
+                        <div class="fw-medium">{{ item.nome }}</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-muted small fw-semibold text-uppercase mb-1">CPF</div>
+                        <div>{{ item.cpf }}</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-muted small fw-semibold text-uppercase mb-1">E-mail</div>
+                        <div>{{ item.email }}</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-muted small fw-semibold text-uppercase mb-1">Celular</div>
+                        <div>{{ item.celular }}</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-muted small fw-semibold text-uppercase mb-1">Nascimento</div>
+                        <div>{{ item.data_nascimento.strftime('%d/%m/%Y') if item.data_nascimento else '—' }}</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-muted small fw-semibold text-uppercase mb-1">Cadastrado em</div>
+                        <div class="text-muted">{{ item.criado_em.strftime('%d/%m/%Y') if item.criado_em else '—' }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-secondary text-white fw-semibold">
+                <i class="bi bi-shield-check me-2"></i>Acesso
+            </div>
+            <div class="card-body p-4">
+                <div class="mb-3">
+                    <div class="text-muted small fw-semibold text-uppercase mb-1">Função</div>
+                    <span class="badge bg-primary fs-6">{{ item.funcao_nome }}</span>
+                </div>
+                <div>
+                    <div class="text-muted small fw-semibold text-uppercase mb-1">Status</div>
+                    <span class="badge {% if item.status == 'Ativo' %}bg-success{% else %}bg-secondary{% endif %} fs-6">
+                        {{ item.status }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

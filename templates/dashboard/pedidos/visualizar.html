@@ -1,0 +1,70 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Visualizar Pedido — RestauranteGestor{% endblock %}
+{% block page_title %}Visualizar Pedido{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h5 class="fw-bold mb-0">Pedido #{{ item.id_pedido }} — Mesa {{ item.mesa }}</h5>
+        <small class="text-muted">Pedidos / Visualizar</small>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('pedidos_alterar', id=item.id_pedido) }}" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-pencil me-1"></i>Editar
+        </a>
+        <a href="{{ url_for('pedidos_listar') }}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i>Voltar
+        </a>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-primary text-white fw-semibold">
+        <i class="bi bi-receipt me-2"></i>Detalhes do Pedido
+    </div>
+    <div class="card-body p-4">
+        <div class="row g-3">
+            <div class="col-md-3">
+                <div class="text-muted small fw-semibold text-uppercase mb-1">Mesa</div>
+                <div class="fw-bold fs-4">Mesa {{ item.mesa }}</div>
+            </div>
+            <div class="col-md-5">
+                <div class="text-muted small fw-semibold text-uppercase mb-1">Cliente</div>
+                <div class="fw-medium">{{ item.cliente or '—' }}</div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-muted small fw-semibold text-uppercase mb-1">Status</div>
+                {% if item.status == 'Aberto' %}
+                    <span class="badge badge-aberto fs-6">{{ item.status }}</span>
+                {% elif item.status == 'Em Preparo' %}
+                    <span class="badge badge-preparo fs-6">{{ item.status }}</span>
+                {% elif item.status == 'Pronto' %}
+                    <span class="badge badge-pronto fs-6">{{ item.status }}</span>
+                {% elif item.status == 'Entregue' %}
+                    <span class="badge badge-entregue fs-6">{{ item.status }}</span>
+                {% else %}
+                    <span class="badge badge-cancelado fs-6">{{ item.status }}</span>
+                {% endif %}
+            </div>
+            <div class="col-md-4">
+                <div class="text-muted small fw-semibold text-uppercase mb-1">Total</div>
+                <div class="fw-bold text-success fs-4">R$ {{ "%.2f"|format(item.total) }}</div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-muted small fw-semibold text-uppercase mb-1">Atendente</div>
+                <div>{{ item.atendente or '—' }}</div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-muted small fw-semibold text-uppercase mb-1">Aberto em</div>
+                <div class="text-muted">{{ item.criado_em.strftime('%d/%m/%Y %H:%M') if item.criado_em else '—' }}</div>
+            </div>
+            <div class="col-12">
+                <div class="text-muted small fw-semibold text-uppercase mb-1">Observações</div>
+                <div>{{ item.observacoes or '—' }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

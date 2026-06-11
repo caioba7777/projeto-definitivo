@@ -1,0 +1,74 @@
+{% extends "base_public.html" %}
+
+{% block title %}Entrar — RestauranteGestor{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background: #f8f0ed; min-height: 80vh; display:flex; align-items:center;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5 col-lg-4">
+                <div class="card border-0 shadow">
+                    <div class="card-body p-4">
+
+                        <div class="text-center mb-4">
+                            <i class="bi bi-egg-fried text-primary" style="font-size:2.5rem;"></i>
+                            <h4 class="fw-bold mt-2 mb-1">Bem-vindo de volta</h4>
+                            <p class="text-muted small">Acesse o painel do RestauranteGestor</p>
+                        </div>
+
+                        {#
+                            Exibo as flash messages dentro do card de login
+                            para ficar mais próximo do formulário onde ocorreu o erro.
+                        #}
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                            {% if messages %}
+                                {% for category, message in messages %}
+                                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                                {% endfor %}
+                            {% endif %}
+                        {% endwith %}
+
+                        {#
+                            action envia os dados para a rota 'login' via POST.
+                            method="post" envia os dados no corpo da requisição (não na URL),
+                            o que é obrigatório para dados sensíveis como senha.
+                        #}
+                        <form action="{{ url_for('login') }}" method="post">
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">E-mail</label>
+                                {# name="email" é o identificador usado no request.form.get('email') do Flask. #}
+                                <input type="email" name="email" class="form-control"
+                                       placeholder="seu@email.com" required>
+                            </div>
+
+                            <div class="mb-1">
+                                <label class="form-label fw-semibold">Senha</label>
+                                <input type="password" name="senha" class="form-control"
+                                       placeholder="••••••••" required>
+                            </div>
+
+                            <div class="text-end mb-3">
+                                <a href="{{ url_for('recuperar_senha') }}" class="text-primary small">
+                                    Esqueceu a senha?
+                                </a>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" id="btn-entrar" class="btn btn-primary">
+                                    <i class="bi bi-box-arrow-in-right me-1"></i>Entrar
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

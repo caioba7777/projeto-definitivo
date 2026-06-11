@@ -1,0 +1,64 @@
+{% extends "base_public.html" %}
+
+{% block title %}Cadastro — RestauranteGestor{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Criar sua conta</h2>
+            <p class="text-muted">Preencha os dados abaixo para se cadastrar</p>
+        </div>
+
+        <form action="#" method="post">
+            <div class="row justify-content-center g-4">
+
+                {# ── Card 1: Dados Pessoais ── #}
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm">
+                        {#
+                            bg-primary usa a classe que sobrescrevi no style.css,
+                            aplicando o vermelho do projeto em vez do azul padrão do Bootstrap.
+                        #}
+                        <div class="card-header bg-primary text-white fw-semibold">
+                            <i class="bi bi-person-fill me-2"></i>Dados Pessoais
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">
+                                        Nome Completo <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" name="nome" class="form-control" placeholder="Seu nome completo">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">
+                                        CPF <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" id="cpf" name="cpf" class="form-control" placeholder="000.000.000-00">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">E-mail <span class="text-danger">*</span></label>
+                                    <input type="email" name="email" class="form-control" placeholder="seu@email.com">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Celular <span class="text-danger">*</span></label>
+                                    <input type="text" id="celular" name="celular" class="form-control" placeholder="(00) 00000-0000">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row justify-content-center mt-3">
+                <div class="col-lg-8 d-flex justify-content-end gap-2">
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-primary">Cadastrar</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

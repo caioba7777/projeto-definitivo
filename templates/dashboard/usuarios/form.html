@@ -1,0 +1,181 @@
+{% extends "base_dashboard.html" %}
+{% block title %}{{ titulo }} — RestauranteGestor{% endblock %}
+{% block page_title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h5 class="fw-bold mb-0">{{ titulo }}</h5>
+        <small class="text-muted">Usuários / {{ titulo }}</small>
+    </div>
+    <a href="{{ url_for('usuarios_listar') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Voltar
+    </a>
+</div>
+
+{% if modo == 'alterar' %}
+<form action="{{ url_for('usuarios_alterar', id=item.id_usuario) }}" method="POST">
+{% else %}
+<form action="{{ url_for('usuarios_cadastrar') }}" method="POST">
+{% endif %}
+
+    <div class="row g-4">
+
+        {# ── Card 1: Dados Pessoais ── #}
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white fw-semibold">
+                    <i class="bi bi-person-fill me-2"></i>Dados Pessoais
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Nome Completo <span class="text-danger">*</span></label>
+                            <input type="text" name="nome" class="form-control"
+                                   value="{{ item.nome if item else '' }}"
+                                   placeholder="Nome completo do funcionário" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">CPF <span class="text-danger">*</span></label>
+                            <input type="text" id="cpf" name="cpf" class="form-control"
+                                   value="{{ item.cpf if item else '' }}"
+                                   placeholder="000.000.000-00" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Data de Nascimento</label>
+                            <input type="date" name="data_nascimento" class="form-control"
+                                   value="{{ item.data_nascimento if item else '' }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">E-mail <span class="text-danger">*</span></label>
+                            <input type="email" name="email" class="form-control"
+                                   value="{{ item.email if item else '' }}"
+                                   placeholder="email@exemplo.com" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Celular <span class="text-danger">*</span></label>
+                            <input type="text" id="celular" name="celular" class="form-control"
+                                   value="{{ item.celular if item else '' }}"
+                                   placeholder="(00) 00000-0000" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {# ── Card 2: Acesso e Permissão ── #}
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-secondary text-white fw-semibold">
+                    <i class="bi bi-shield-check me-2"></i>Acesso
+                </div>
+                <div class="card-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Função <span class="text-danger">*</span></label>
+                        {#
+                            Populo o <select> com as funções vindas do banco.
+                            lista_funcoes é passada pela rota quando é um GET.
+                        #}
+                        <select name="funcao_id" class="form-select" required>
+                            <option value="">Selecione...</option>
+                            {% for f in lista_funcoes %}
+                            <option value="{{ f.id_funcao }}"
+                                {% if item and item.funcao_id == f.id_funcao %}selected{% endif %}>
+                                {{ f.nome }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Status</label>
+                        <select name="status" class="form-select">
+                            <option value="Ativo"   {% if not item or item.status == 'Ativo'   %}selected{% endif %}>Ativo</option>
+                            <option value="Inativo" {% if item and item.status == 'Inativo' %}selected{% endif %}>Inativo</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">
+                            {% if modo == 'alterar' %}Nova Senha (deixe em branco para manter){% else %}Senha <span class="text-danger">*</span>{% endif %}
+                        </label>
+                        <input type="password" name="{% if modo == 'alterar' %}nova_senha{% else %}senha{% endif %}"
+                               class="form-control" placeholder="Mínimo 8 caracteres"
+                               {% if modo == 'cadastrar' %}required{% endif %}>
+                    </div>
+                    {% if modo == 'cadastrar' %}
+                    <div class="mb-0">
+                        <label class="form-label fw-semibold">Confirmar Senha <span class="text-danger">*</span></label>
+                        <input type="password" name="confirmar_senha" class="form-control"
+                               placeholder="Repita a senha" required>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        {# ── Card 3: Endereço ── #}
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-secondary text-white fw-semibold">
+                    <i class="bi bi-geo-alt-fill me-2"></i>Endereço
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">CEP</label>
+                            {# O evento oninput dispara a busca automática de endereço via ViaCEP. #}
+                            <input type="text" id="cep" name="cep" class="form-control"
+                                   value="{{ item.cep if item else '' }}"
+                                   placeholder="00000-000">
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label fw-semibold">Logradouro</label>
+                            <input type="text" id="logradouro" name="logradouro" class="form-control"
+                                   value="{{ item.logradouro if item else '' }}"
+                                   placeholder="Rua, Avenida...">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Número</label>
+                            <input type="text" name="numero" class="form-control"
+                                   value="{{ item.numero if item else '' }}"
+                                   placeholder="Nº">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Complemento</label>
+                            <input type="text" name="complemento" class="form-control"
+                                   value="{{ item.complemento if item else '' }}"
+                                   placeholder="Apto, Bloco...">
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label fw-semibold">Bairro</label>
+                            <input type="text" id="bairro" name="bairro" class="form-control"
+                                   value="{{ item.bairro if item else '' }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Cidade</label>
+                            <input type="text" id="cidade" name="cidade" class="form-control"
+                                   value="{{ item.cidade if item else '' }}">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Estado <span class="text-danger">*</span></label>
+                            <input type="text" id="estado" name="estado" class="form-control"
+                                   value="{{ item.estado if item else '' }}"
+                                   placeholder="SP" maxlength="2" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="d-flex gap-2 mt-4 justify-content-end">
+        <a href="{{ url_for('usuarios_listar') }}" class="btn btn-outline-secondary">Cancelar</a>
+        <button type="submit" class="btn btn-primary" id="btn-salvar-usuario">
+            <i class="bi bi-check-circle me-1"></i>Salvar
+        </button>
+    </div>
+
+</form>
+
+{% endblock %}
